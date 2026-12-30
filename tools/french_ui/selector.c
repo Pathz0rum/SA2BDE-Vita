@@ -68,7 +68,7 @@ int main(void) {
         if (start || (pressed&SCE_CTRL_CROSS)) {
             start=0;
             char probe;
-            if (read_file(selected==3?"ux0:data/sa2v/set.cfg":selected==1?"ux0:data/sa2b/run.cfg":"ux0:data/sa2v/run.cfg",&probe,1))
+            if (read_file(selected==3?"ux0:data/sa2v/set.cfg":selected==1?"ux0:data/sa2v/run.cfg":"ux0:data/sa2v/run.cfg",&probe,1))
                 sceAppMgrLoadExec(games[selected],NULL,NULL);
             error=1;
         }

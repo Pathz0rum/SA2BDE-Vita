@@ -27,7 +27,7 @@ int main(void){
    blit(g_gs,"pr_select",425,503,0xffffffff);
   }else{
    sa2v_gs_text(&canvas,480,245,GF19,"Impossible de lancer le jeu.",G_WHT,1);
-   sa2v_gs_text(&canvas,480,445,GF19,"Copie les dossiers sa2v et sa2b dans ux0:data puis appuie sur Rond.",G_WHT,1);
+   sa2v_gs_text(&canvas,480,445,GF19,"Copie le dossier sa2v dans ux0:data puis appuie sur Rond.",G_WHT,1);
   }
   char f[80];snprintf(f,sizeof f,"%d.bin",i);FILE *fp=fopen(f,"wbx");assert(fp);fwrite(pixels,1,sizeof pixels,fp);fclose(fp);
  }

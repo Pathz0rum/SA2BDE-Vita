@@ -1,11 +1,7 @@
 # SA2BDE-Vita 1.0.1
 
-A continuation of **Sonic Adventure 2 Battle Definitive Edition for PS Vita**. This fork brings back the three-edition launcher, the v0.9 Definitive Edition mod pack and LiveArea artwork, with French menus and an edition-specific opening.
+A continuation of Sonic Adventure 2 Battle Definitive Edition for PS Vita, with its Definitive Edition features and French menus.
 
-Select **Definitive Edition** (recommended), **Battle**, **Sonic Adventure 2** or **Paramètres**, in the same order as v0.9.
+Download the VPK, the mod pack, and the builder for your operating system from the [release](https://github.com/Pathz0rum/SA2BDE-Vita/releases/tag/sa2bde-v1.0.1). Extract the builder and place SA2DBE-ModPack.zip beside it. Run the builder and select your Steam game folder. Copy the resulting sa2v folder to ux0:data and install SA2BDE-Vita-v1.0.1.vpk with VitaShell.
 
-Battle uses [SA2B-Vita v1.0.1](https://github.com/CoolPain6315/SA2B-Vita/releases/tag/v1.0.1) directly. Definitive Edition and Sonic Adventure 2 retain the v0.9 runtime with the v1.0.1 pause fix backported to both. The settings card opens the original Definitive Edition options.
-
-[Windows, macOS and Linux builders](https://github.com/Pathz0rum/SA2BDE-Vita/releases) · [Installation and requirements](EDITIONS.md) · [Upstream Battle build](BUILD.md)
-
-Based on [CoolPain6315/SA2B-Vita](https://github.com/CoolPain6315/SA2B-Vita) and OpenSA2. See [NOTICE](NOTICE) and [LICENSE](LICENSE) for credits and GPL-3.0 terms. Game assets, original executables and mod packs are supplied locally.
+Definitive Edition, Battle and Sonic Adventure 2 share one data folder. Battle runs the v1.0.1 engine. Definitive Edition and Sonic Adventure 2 retain their v0.9 features with the v1.0.1 pause fix backported. See [NOTICE](NOTICE) and [LICENSE](LICENSE) for credits and licensing.
