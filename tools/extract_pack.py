@@ -9,11 +9,6 @@ def migrate(source,out):
  if not old.is_dir():raise ValueError('Previous sa2v folder not found.')
  saved=old/'save'
  if saved.is_dir():shutil.copytree(saved,out/'save',dirs_exist_ok=True)
- config=out/'save/Config/UserConfig.cfg'
- if config.is_file():
-  raw=config.read_bytes()
-  raw=re.sub(rb'Language="[0-9]+"',b'Language="3"',raw,count=1)
-  config.write_bytes(raw)
  original=old/'options.cfg'
  if original.is_file():shutil.copy2(original,out/'options.cfg')
  def read_values(path):
