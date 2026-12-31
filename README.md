@@ -8,6 +8,12 @@
   <strong>Native 960×544 • 60 FPS • No Overclock Required • Open Source</strong>
 </p>
 
+<p align="center">
+  <a href="https://discord.gg/AaXA2N4ADt">
+    <img src="https://img.shields.io/badge/Discord-Join%20the%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join our Discord server" />
+  </a>
+</p>
+
 **SA2BDE-Vita** continues Sonic Adventure 2 Battle Definitive Edition for PS Vita. It brings the Definitive Edition features and the original three game choices together with the SA2B-Vita v1.0.1 Battle release and a backport of its pause fix for the other editions.
 
 Definitive Edition, Battle and Sonic Adventure 2 share one `sa2v` folder. The launcher and added Definitive Edition text and graphics are currently French. The game includes the original PC language files, though added text remains French when another language is selected.
