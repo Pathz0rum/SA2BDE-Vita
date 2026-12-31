@@ -1,19 +1,58 @@
-# Installation
+# Install or update SA2BDE-Vita
 
-Download SA2BDE-Vita-v1.0.1.vpk, SA2DBE-ModPack.zip and the builder ZIP for your operating system from the release. Extract the builder ZIP and put SA2DBE-ModPack.zip in the extracted folder.
+[**Download 1.0.1**](https://github.com/Pathz0rum/SA2BDE-Vita/releases/tag/sa2bde-v1.0.1) · [**First install**](#first-install) · [**Update an existing install**](#update-an-existing-install) · [**Troubleshooting**](#troubleshooting)
 
-Run SA2BDE-Builder.exe on Windows, Build.command on macOS, or sh Build.sh on Linux. At the first prompt, choose your Steam Sonic Adventure 2 game directory or a backup of your Vita's `ux0:data/sa2v` folder. Choose the folder that contains `sonic2app.exe`. If you start with a Vita backup, the builder reuses files that match the expected hashes and carries over your saves and settings automatically. It asks for the Steam folder if the backup lacks the required files. If you start with Steam, supply the Vita backup at the second prompt or leave it empty for a fresh install.
+## 1. Download three files
 
-macOS and Linux require Python 3.9 or later. The builder writes a new `sa2v` folder beside itself. Keep your backup in a separate directory so the builder can create its output without overwriting it.
+| Download | File |
+| --- | --- |
+| **Vita app** | `SA2BDE-Vita-v1.0.1.vpk` |
+| **Mod pack** | `SA2DBE-ModPack.zip` |
+| **One builder** | `SA2BDE-Vita-1.0.1-Windows.zip`, `SA2BDE-Vita-1.0.1-MacOS.zip`, or `SA2BDE-Vita-1.0.1-Linux.zip` |
 
-Copy sa2v to ux0:data on the Vita. Install the VPK with VitaShell. This replaces the existing SAVP00011 application. Back up your saves before copying files over an existing installation.
+## 2. Build the data on your computer
 
-The launcher offers Definitive Edition, Battle, Sonic Adventure 2 and Settings. These choices use one sa2v data folder. The VPK and the mod pack must come from the same release.
+1. Extract the **builder ZIP** into its own folder.
+2. Put **`SA2DBE-ModPack.zip`** in that folder. Keep it zipped.
+3. Start the builder for your operating system.
 
-Windows building and the three launch paths were exercised locally. Physical Vita gameplay and native macOS and Linux execution remain unverified.
+| System | Open |
+| --- | --- |
+| **Windows** | `SA2BDE-Builder.exe` |
+| **macOS** | `Build.command` |
+| **Linux** | Run `sh Build.sh` from the extracted folder |
 
-## Upgrading from SA2B-Vita 1.0.1 or SA2BDE-Vita 0.9
+macOS and Linux require Python 3.9 or later. The builder creates a new **`sa2v`** folder beside itself.
 
-Both releases use the title ID SAVP00011. Back up the entire existing ux0:data/sa2v folder to your computer before installing. Give the backup to the builder at the first prompt, or choose Steam first and give the backup at the second prompt. The builder copies the save folder, retains options.cfg for Battle and copies matching numeric options into the Definitive Edition and Sonic Adventure 2 settings. Options without a match retain their edition defaults. It preserves the language selection in your existing game configuration. New installations default to French. The added menus and graphics currently remain French when another language is selected. Review the settings after installing, since version-specific and per-edition options may not have an equivalent.
+### First install
 
-Install the new VPK over the existing application. Copy the newly built sa2v to ux0:data, preserving the backup separately. Both 1.0.1 and 0.9 users need the new folder for the updated French assets, opening and shared configuration. To avoid stale files, rename the old Vita sa2v folder before copying the new one, then retain the backup until you have confirmed your saves.
+1. At the first prompt, choose your **Steam Sonic Adventure 2 game folder**. In Steam, right-click the game and choose **Manage → Browse local files** to find it.
+2. At the second prompt, press **Enter** for a fresh install.
+
+### Update an existing install
+
+1. Copy **`ux0:data/sa2v`** from your Vita to your computer. Store the backup outside the builder folder.
+2. At the first prompt, choose that **`sa2v` backup**. Select the folder that contains `sonic2app.exe`. The builder asks for Steam files if it cannot reuse the files it needs.
+3. Wait for **Done**. The builder copies your saves, preserves your game language, and carries over matching settings.
+
+Use these steps for **SA2BDE 0.9** and **SA2B-Vita 1.0.1**. You can also choose Steam first and give the Vita backup at the second prompt.
+
+## 3. Install on the Vita
+
+1. If updating, rename the old Vita data folder to **`sa2v-backup`**. Keep your computer backup too.
+2. Copy the new **`sa2v`** folder into **`ux0:data`**. In VitaShell, check for **`ux0:data/sa2v/sonic2app.exe`**.
+3. Open **`SA2BDE-Vita-v1.0.1.vpk`** in VitaShell to install it. It installs over the existing app under title ID **`SAVP00011`**.
+4. Launch from LiveArea. **Definitive Edition**, **Battle**, and **Sonic Adventure 2** share the new data folder. If you updated, check that your saves load before removing your backup.
+
+For future updates, install the new VPK over the existing app. Rebuild `sa2v` and carry over your saves and settings when the release notes call for it.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| **The builder cannot find the mod pack** | Put the intact `SA2DBE-ModPack.zip` next to the extracted builder. |
+| **The builder cannot find the game** | Choose the actual Steam game folder or the copied Vita `sa2v` folder. Both contain `sonic2app.exe`. Download the current builder if the first prompt mentions only Steam. |
+| **The builder already has an output folder** | Move that `sa2v` folder somewhere else before running the builder again. |
+| **The game cannot find its data** | Check VitaShell for `ux0:data/sa2v/sonic2app.exe`. The path should contain one `sa2v` folder. |
+
+Fresh installs default to French. The added menus and graphics in this release are French. The Windows builder and all three Vita3K launch paths were tested. Physical Vita gameplay and native macOS and Linux execution remain unverified.

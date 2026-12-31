@@ -9,6 +9,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Pathz0rum/SA2BDE-Vita/releases/tag/sa2bde-v1.0.1"><strong>Download</strong></a> ·
+  <a href="EDITIONS.md#first-install"><strong>First install</strong></a> ·
+  <a href="EDITIONS.md#update-an-existing-install"><strong>Update an existing install</strong></a> ·
+  <a href="EDITIONS.md#troubleshooting"><strong>Troubleshooting</strong></a>
+</p>
+
+<p align="center">
   <a href="https://discord.gg/AaXA2N4ADt">
     <img src="https://img.shields.io/badge/Discord-Join%20the%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join our Discord server" />
   </a>
@@ -89,14 +96,15 @@ Open **Game Settings** from the LiveArea settings button or from inside the game
 
 ---
 
-## Installation
+## Install or update
 
-1. Download `SA2BDE-Vita-v1.0.1.vpk`, `SA2DBE-ModPack.zip`, and the builder ZIP for your operating system from [Releases](../../releases).
-2. Extract the builder and place the mod pack beside it. Run the builder and enter your Steam game folder.
-3. If upgrading, provide your backed-up Vita `sa2v` folder at the second prompt. The builder copies saves and matching settings, and leaves unmatched settings at their defaults.
-4. Copy the new `sa2v` folder to `ux0:data` and install the VPK with VitaShell.
+1. **Download three files** from the release page. Get the **VPK**, the **mod pack ZIP**, and **one builder ZIP** for your operating system.
+2. **Build the data folder.** Extract the builder and put the zipped mod pack next to it. Run the builder and select your Steam game folder or your backed-up Vita `sa2v` folder.
+3. **Copy and install.** Copy the new `sa2v` folder to `ux0:data` and install the VPK through VitaShell.
 
-[Read the full installation and upgrade instructions](EDITIONS.md). Both earlier releases use the same title ID, so the VPK installs over the existing application. Back up your `sa2v` folder first.
+**Already installed v0.9 or Battle 1.0.1?** Back up your `sa2v` folder first. See the [update steps](EDITIONS.md#update-an-existing-install) to carry over saves and settings.
+
+[Full installation guide](EDITIONS.md) · [Troubleshooting](EDITIONS.md#troubleshooting) · [Release downloads](https://github.com/Pathz0rum/SA2BDE-Vita/releases/tag/sa2bde-v1.0.1)
 
 ## Updating
 
