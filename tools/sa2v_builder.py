@@ -407,7 +407,8 @@ def go_time():
     return "%s%s%02d:%02d" % (s, sign, abs(m) // 60, abs(m) % 60)
 
 
-def convert(sa2, pack, outdir, first, ffmpeg_override=None, no_movies=False, french=False):
+def convert(sa2, pack, outdir, first, ffmpeg_override=None, no_movies=False, french=False,
+            vita_source=None, overlay_paths=()):
     try:
         z = zipfile.ZipFile(pack)
     except (OSError, zipfile.BadZipFile) as ex:
@@ -422,9 +423,20 @@ def convert(sa2, pack, outdir, first, ffmpeg_override=None, no_movies=False, fre
         man = json.loads(member("manifest.json"))
         ents = man["entries"]
         sys.stdout.write("Mod pack %s (%d files)\n" % (man["version"], len(ents)))
-        print("Reading your Steam folder...")
-        steam = index_steam(sa2)
-        if "sonic2app.exe" not in steam:
+        print("Reading your game data...")
+        steam = index_steam(sa2) if sa2 else {}
+        previous = index_steam(vita_source) if vita_source else {}
+        if vita_source:
+            # The mods directory is intentionally excluded from the input
+            # index. Exact rebuilt outputs can still be reused from there.
+            for e in ents:
+                path = os.path.join(vita_source, *e["out"].split("/"))
+                if os.path.isfile(path):
+                    previous[e["out"].lower()] = path
+            if not sa2:
+                steam = {key[5:]: value for key, value in previous.items()
+                         if key.startswith("game/resource/")}
+        if not vita_source and "sonic2app.exe" not in steam:
             raise Stop("%s does not contain sonic2app.exe; pick the Sonic Adventure 2 folder itself" % sa2)
         total = sum(e["size"] for e in ents if not (e.get("first_install") and not first))
         prog = Progress(total)
@@ -442,6 +454,9 @@ def convert(sa2, pack, outdir, first, ffmpeg_override=None, no_movies=False, fre
                 kept += 1
                 continue
             kind = e["kind"]
+            if e["out"] in overlay_paths:
+                prog.add(e["size"])
+                continue
             if kind == "movie":
                 movies.append(e)
                 prog.add(e["size"])
@@ -450,6 +465,11 @@ def convert(sa2, pack, outdir, first, ffmpeg_override=None, no_movies=False, fre
                 vlog("up to date: " + e["out"])
                 prog.add(e["size"])
                 continue
+            if kind in ("steam", "delta") and previous:
+                old = previous.get(e["out"].lower())
+                if old and os.path.getsize(old) == e["size"] and sha256_file(old) == e["sha256"]:
+                    copy_verified(old, out, e["sha256"], prog)
+                    continue
             if kind == "raw":
                 data = member(e["blob"])
                 if sha256_bytes(data) != e["sha256"]:

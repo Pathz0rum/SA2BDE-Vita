@@ -106,6 +106,10 @@ Open **Game Settings** from the LiveArea settings button or from inside the game
 
 [Full installation guide](EDITIONS.md) · [Troubleshooting](EDITIONS.md#troubleshooting) · [Release downloads](https://github.com/Pathz0rum/SA2BDE-Vita/releases/tag/sa2bde-v1.0.1)
 
+## Updating
+
+Install the new VPK over the existing application. If the release notes say the data folder has changed, follow the [installation and upgrade guide](EDITIONS.md) to rebuild `sa2v` and carry over your saves and compatible configuration settings. Back up the existing folder before copying the replacement.
+
 ## Building from Source
 
 The upstream Battle engine build is documented below. The Definitive Edition and Original SA2 modes use the v0.9 executable with the pause fix backported. Full instructions for setting up the Remill 5.0.7 Docker lifter, translating your own Steam `sonic2app.exe`, and compiling `eboot.bin` / `.vpk` with VitaSDK & CMake are documented in [BUILD.md](BUILD.md).
