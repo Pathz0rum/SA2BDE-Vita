@@ -113,6 +113,8 @@ This project is licensed under the **GNU General Public License v3.0 (`GPL-3.0-o
 
 Portions of the runtime (`runtime/crt/opensa2/`) and post-lift x87 IR passes (`research/OpenSA2/tools/`) are derived from **[OpenSA2](research/OpenSA2/NOTICE)** (`Copyright (C) 2026 kittycache`, `GPL-3.0-only`). Full attribution for OpenSA2 and third-party components (`pl_mpeg`, DejaVu/Bitstream Vera Fonts, Wine/Unicode/CLDR locale tables, Remill, and FFmpeg) is provided in [NOTICE](NOTICE) and [research/OpenSA2/THIRD_PARTY_NOTICES.md](research/OpenSA2/THIRD_PARTY_NOTICES.md).
 
+And obviously, thank CoolPain6315 for this :)
+
 ---
 
 ## Legal Disclaimer
