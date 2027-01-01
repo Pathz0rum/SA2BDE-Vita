@@ -1,8 +1,18 @@
 from pathlib import Path
 import sys,zipfile,tempfile,shutil,json,re
 import sa2v_builder as game
+from bilingual_assets import ASSETS
 base=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
 pack=base/'SA2DBE-ModPack.zip'
+
+def save_language_assets(out, language, hash_index):
+ for name, hashes in ASSETS.items():
+  source=out/name
+  if not source.is_file() or game.sha256_file(source)!=hashes[hash_index]:
+   raise ValueError(f'{language.upper()} menu file did not match: {name}. Use the original SA2BDE 1.0.1 mod pack.')
+  target=out/'language'/language/name
+  target.parent.mkdir(parents=True,exist_ok=True)
+  shutil.copyfile(source,target)
 
 def migrate(source,out):
  old=Path(source)
@@ -55,6 +65,10 @@ try:
    z.extract('original.zip',root)
    game.make_movies = lambda *args, **kwargs: None
    overlays={i.filename.removeprefix('sa2v/') for i in entries if not i.is_dir() and i.filename.startswith('sa2v/')}
+   if not ASSETS.keys() <= overlays or any(p.startswith('language/') for p in overlays):
+    raise ValueError('Use your existing French SA2DBE-ModPack.zip from SA2BDE 1.0.1.')
+   # Keep the English originals before the French overlays replace them.
+   overlays.difference_update(ASSETS)
    try:
     game.convert(steam,str(root/'original.zip'),str(out),True,no_movies=True,french=True,
                  vita_source=vita_source,overlay_paths=overlays)
@@ -65,10 +79,13 @@ try:
     if not game.is_sa2(str(steam)):raise ValueError('Steam game folder not found.')
     game.convert(steam,str(root/'original.zip'),str(out),True,no_movies=True,french=True,
                  vita_source=vita_source,overlay_paths=overlays)
+   save_language_assets(out,'en',0)
    for i in entries:
     if not i.is_dir() and i.filename.startswith('sa2v/'):
      rel=Path(i.filename).relative_to('sa2v');dst=out/rel;dst.parent.mkdir(parents=True,exist_ok=True)
      with z.open(i) as src,dst.open('wb') as d:shutil.copyfileobj(src,d)
+  save_language_assets(out,'fr',1)
+  (out/'language.active').write_bytes(b'f')
   if previous:migrate(previous,out)
   out.rename(base/'sa2v')
  print('Done. Copy sa2v to ux0:data on your Vita.')
